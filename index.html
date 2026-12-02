@@ -75,6 +75,8 @@ html.js svg.mark path { stroke-dashoffset: 1.05; }
 html.js .hl.mark, html.js .cut.mark { background-size: 0% var(--bh); }
 html.js .sketch.mark text { opacity: 0; }
 html:not(.js) .switch, html:not(.js) #replay { display: none; }
+/* drawings that were there before the pen came by still belong to Knut, not to the agent's draft */
+html.js body:not(.reviewed) .predrawn { visibility: hidden; }
 
 /* one pen: the script gives every stroke its own start (--at) and length (--dur), one after another */
 body.reviewed .seen .pen.mark  { animation: write var(--dur, .8s) var(--at, 0s) cubic-bezier(.35,.1,.45,1) both; }
@@ -357,7 +359,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
       <p>The setup is human-in-the-loop: <span class="hl mark" style="--d:6.4s">I stay in charge</span>, I check what comes back, and I automate the routine work where it pays off.</p>
     </div>
     <div class="margin">
-      <svg class="sketch" viewBox="0 0 350 250" role="img" aria-label="A hand-drawn sketch: agents hand drafts to me. If I say not yet, it goes back to them. When I approve, it is done.">
+      <svg class="sketch predrawn" viewBox="0 0 350 250" role="img" aria-label="A hand-drawn sketch: agents hand drafts to me. If I say not yet, it goes back to them. When I approve, it is done.">
         <g>
           <path pathLength="1" d="M30 110 L80 108 L82 150 L28 152 Z"/>
           <path pathLength="1" style="--k:.3s" d="M54 108 L55 94 M55 94 m-4.5 -4 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0 M28 128 L20 129 M82 126 L90 125 M43 122 L43 130 M65 121 L65 129 M42 140 C49 144 59 144 67 139"/>
@@ -388,8 +390,8 @@ footer button:hover { background: var(--hl); color: var(--print); }
       </dl>
     </div>
     <div class="margin">
-      <span class="note pen">the tools change every month.</span>
-      <span class="note"><span class="pen">the way I work <del class="strike">doesn't.<svg class="ink red scribble mark" style="--d:2.1s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span> <span class="mark pen then" style="--d:2.8s">changes with them.</span></span>
+      <span class="note pen predrawn">the tools change every month.</span>
+      <span class="note"><span class="pen predrawn">the way I work <del class="strike">doesn't.<svg class="ink red scribble mark" style="--d:2.1s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span> <span class="mark pen then" style="--d:2.8s">changes with them.</span></span>
       <svg class="doodle robot mark" style="--d:3.6s" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M22 35 C40 33 62 34 80 32 C82 44 81 56 82 67 C62 69 40 68 21 70 C20 58 21 46 22 35"/><path pathLength="1" style="--k:.5s" d="M21 50 C13 48 9 41 10 33 M10 33 C6 29 5 24 7 20 M10 33 C14 30 17 26 16 21 M81 48 C89 46 93 39 92 31 M92 31 C88 27 88 22 90 18 M92 31 C96 28 99 24 98 19"/><path pathLength="1" style="--k:.9s; stroke-width: 4" d="M38 42 L38 53 M64 41 L64 52"/><path pathLength="1" style="--k:1.3s" d="M27 70 L25 84 M38 69 L38 84 M62 68 L63 83 M74 68 L77 82"/></svg>
     </div>
   </section>

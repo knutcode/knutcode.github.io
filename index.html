@@ -51,19 +51,16 @@ svg.ink { position: absolute; overflow: visible; pointer-events: none; }
 svg.ink path { fill: none; stroke: var(--pen); stroke-width: clamp(1.9px, .22vw + 1.2px, 3.2px); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
 
 .sheet { position: relative; max-width: 84rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem); }
-/* the sheet of paper: under the water, which is under the words */
-:root { --sheet: #FBFAF7; --desk: #E4E6EA; --fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .4 0 0 0 0 .36 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E"); --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .45 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23m)'/%3E%3C/svg%3E"); }
-.sheet::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--fibres) 0 0 / 300px, var(--mottle) 0 0 / 600px, var(--sheet); }
+/* laid paper across the whole page: fine laid lines, wider chain lines, a little tooth */
+body {
+  background:
+    repeating-linear-gradient(0deg, rgb(60 70 90 / .035) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgb(60 70 90 / .03) 0 1px, transparent 1px 110px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='6'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .35 0 0 0 0 .38 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px,
+    #F3F3F0;
+  background-attachment: fixed;
+}
 .sheet > * { position: relative; z-index: 2; }
-@media (min-width: 58rem) {
-  body { background: var(--desk); }
-  .sheet { margin: clamp(1rem, 3vw, 2.5rem) auto clamp(2rem, 4vw, 3.5rem); max-width: min(84rem, calc(100% - clamp(2rem, 6vw, 6rem))); }
-  .sheet::before { rotate: -.25deg; box-shadow: 0 1px 2px rgb(30 32 40 / .12), 0 18px 40px -22px rgb(30 32 40 / .35); border-radius: 2px; }
-}
-@media (max-width: 58rem) {
-  body { background: var(--fibres) 0 0 / 300px, var(--mottle) 0 0 / 600px, var(--sheet); }
-  .sheet::before { display: none; }
-}
 
 /* ---------- pen ---------- */
 .pen {

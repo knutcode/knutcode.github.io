@@ -68,21 +68,20 @@ body {
   color: var(--pen); letter-spacing: 0; text-decoration: none; mix-blend-mode: multiply;
   -webkit-text-stroke: .018em var(--pen);
 }
-.mark { --delay: calc(var(--t0, 0s) + var(--d, 0s) * 1.25); }
 
 /* hidden until reviewed (only when scripting works) */
 html.js .pen.mark { clip-path: inset(-40% 100% -40% -3%); }
 html.js svg.mark path { stroke-dashoffset: 1.05; }
 html.js .hl.mark, html.js .cut.mark { background-size: 0% var(--bh); }
-html.js .tape.mark, html.js .sketch.mark text { opacity: 0; }
+html.js .sketch.mark text { opacity: 0; }
 html:not(.js) .switch, html:not(.js) #replay { display: none; }
 
-body.reviewed .seen .pen.mark  { animation: write 1.05s var(--delay) cubic-bezier(.3,.1,.3,1) both; }
-body.reviewed .seen svg.mark path { animation: draw 1s calc(var(--delay) + var(--k, 0s) * 1.25) cubic-bezier(.4,0,.2,1) both; }
-body.reviewed .seen del.mark, body.reviewed .seen .cut.mark { animation: fade .6s calc(var(--delay) + .8s) both; }
-body.reviewed .seen .hl.mark { animation: line .7s var(--delay) ease-out both; }
-body.reviewed .seen .tape.mark { animation: show .3s var(--delay) both; }
-body.reviewed .seen .sketch.mark text { animation: show .35s calc(var(--delay) + var(--k, 0s) * 1.25) both; }
+/* one pen: the script gives every stroke its own start (--at) and length (--dur), one after another */
+body.reviewed .seen .pen.mark  { animation: write var(--dur, .8s) var(--at, 0s) cubic-bezier(.35,.1,.45,1) both; }
+body.reviewed .seen svg.mark path { animation: draw var(--dur, .5s) var(--at, 0s) cubic-bezier(.45,.05,.55,1) both; }
+body.reviewed .seen svg.mark text { animation: show .2s var(--at, 0s) both; }
+body.reviewed .seen del.mark { animation: fade .5s var(--at, 0s) both; }
+body.reviewed .seen .hl.mark { animation: line var(--dur, .4s) var(--at, 0s) ease-out both; }
 
 @keyframes write  { to { clip-path: inset(-40% -6% -40% -3%); } }
 @keyframes draw   { to { stroke-dashoffset: 0; } }
@@ -100,7 +99,7 @@ body.go .ch { animation: show 1ms calc(var(--i) * 26ms) both; }
 .edit del svg, del.strike svg { position: absolute; left: -.04em; top: 14%; width: calc(100% + .08em); height: 86%; }
 .bar svg.ink.red path { stroke-width: 1.5px; }
 svg.ink.red path { stroke: var(--red); stroke-width: clamp(1.4px, .12vw + 1px, 2.6px); }
-body.reviewed .seen svg.scribble.mark path { animation-duration: 1.7s; animation-timing-function: linear; }
+body.reviewed .seen svg.scribble.mark path { animation-timing-function: linear; }
 svg.ink.green path, .doodle .green { stroke: var(--green); }
 .edit ins { position: absolute; left: .04em; bottom: 74%; font-size: .86em; line-height: 1; rotate: -2.2deg; transform-origin: left bottom; white-space: nowrap; }
 
@@ -133,6 +132,23 @@ svg.ink.green path, .doodle .green { stroke: var(--green); }
 .sig svg { left: -2%; bottom: -.08em; width: 104%; height: .3em; }
 
 .photo { position: absolute; right: 0; top: clamp(5.9rem, 7.5vw, 6.75rem); width: clamp(8rem, 13vw, 11.75rem); rotate: 3deg; margin: 0; }
+/* the photo arrives in the review: a hand brings it, smooths the tape on, and leaves */
+html.js .photo { opacity: 0; }
+html.js .photo .tape { transform: scaleX(0); transform-origin: left center; }
+.photo .hand { position: absolute; left: 38%; top: -3.2rem; width: 9.5rem; height: auto; overflow: visible; opacity: 0; pointer-events: none; z-index: 3; }
+.photo .hand path { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.photo .hand .palm { fill: #F6F5F1; }
+body.reviewed .seen .photo { animation: place 1.1s var(--at, 0s) cubic-bezier(.2,.75,.25,1) both; }
+body.reviewed .seen .photo .hand { animation: hand 2.3s var(--at, 0s) cubic-bezier(.4,0,.3,1) both; }
+body.reviewed .seen .photo .tape { animation: tapeon .45s calc(var(--at, 0s) + 1.2s) cubic-bezier(.3,.1,.3,1) both; }
+@keyframes place { from { opacity: 1; transform: translate(min(40vw, 30rem), -55vh) rotate(16deg); } to { opacity: 1; transform: none; } }
+@keyframes tapeon { to { transform: scaleX(1); } }
+@keyframes hand {
+  0%   { opacity: 1; transform: none; }
+  48%  { opacity: 1; transform: translate(-1.6rem, .4rem); }
+  70%  { opacity: 1; transform: translate(1.4rem, .2rem); }
+  100% { opacity: 0; transform: translate(min(45vw, 34rem), -60vh) rotate(-12deg); }
+}
 .photo img { display: block; width: 100%; height: auto; border: .45rem solid #fff; border-bottom-width: 2.3rem; box-shadow: 0 1px 2px rgb(20 22 30 / .18), 0 12px 26px -12px rgb(20 22 30 / .4); }
 .photo .tape { position: absolute; top: -.8rem; left: 50%; width: 5rem; height: 1.6rem; margin-left: -2.5rem; rotate: -5deg; background: rgb(255 236 92 / .75); mix-blend-mode: multiply; }
 .photo .pen { position: absolute; left: 0; right: 0; bottom: .3rem; text-align: center; font-size: 1.9rem; line-height: 1; }
@@ -146,7 +162,6 @@ svg.ink.green path, .doodle .green { stroke: var(--green); }
 .doodle .red { stroke: var(--red); }
 .doodle text { font-family: "Reenie Beanie", cursive; font-size: 36px; fill: var(--pen); }
 html.js .doodle.mark text { opacity: 0; }
-body.reviewed .seen .doodle.mark text { animation: show .35s calc(var(--delay) + var(--k, 0s) * 1.25) both; }
 .sun { right: 2.5rem; top: 3.5rem; width: 5.5rem; rotate: -8deg; }
 .margin > .robot { position: relative; display: none; width: 6.5rem; margin: 1.4rem 0 0 4rem; rotate: -5deg; }
 @media (min-width: 58rem) { .margin > .robot { display: block; } }
@@ -206,7 +221,7 @@ html.js body:not(.reviewed) .tide, .tide.still { opacity: 0; }
 .built b { display: block; font-weight: 600; font-size: 1.3rem; letter-spacing: -.01em; }
 .built p { margin-top: .9rem; line-height: 1.55; }
 .built p .edit ins { font-size: 1.45em; bottom: 52%; }
-.built p .edit del { color: var(--faded); }
+
 .built p .edit { margin-inline: .2em; }
 .built a { display: inline-block; margin-top: .35rem; padding-block: .45rem; }
 .thumb { width: 5rem; height: auto; overflow: visible; margin-top: .3rem; }
@@ -214,7 +229,6 @@ html.js body:not(.reviewed) .tide, .tide.still { opacity: 0; }
 .thumb path { fill: none; stroke: var(--pen); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
 .thumb path.r { stroke: var(--red); } .thumb path.g { stroke: var(--green); }
 html.js .thumb.mark path { stroke-dashoffset: 1.05; }
-body.reviewed .seen .thumb.mark path { animation: draw 1s calc(var(--delay) + var(--k, 0s) * 1.25) cubic-bezier(.4,0,.2,1) both; }
 .pen.green-ink { color: var(--green); -webkit-text-stroke-color: var(--green); }
 .doodle.robot path { stroke: #D97757; }
 .note .then { display: block; margin: .1em 0 0 3.2em; }
@@ -281,6 +295,9 @@ footer button:hover { background: var(--hl); color: var(--print); }
   body.reviewed .sketch.mark text, body.reviewed .doodle.mark text, body.reviewed .tape.mark { opacity: 1 !important; }
   body.reviewed del.mark { color: var(--faded); }
   body.reviewed .hl.mark { background-size: 100% var(--bh) !important; }
+  body.reviewed .photo { opacity: 1 !important; }
+  body.reviewed .photo .tape { transform: none !important; }
+  .photo .hand { display: none; }
   .ch { opacity: 1 !important; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; }
 }
@@ -298,7 +315,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
 
   <header class="hero">
     <div class="bar">
-      <p><span class="edit"><ins class="mark pen" style="--d:8.2s"><span class="sr">Draft 1, now marked </span>final</ins><del class="mark" style="--d:7.7s" aria-hidden="true">Draft 1<svg class="ink red scribble mark" style="--d:7.7s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span></p>
+      <p><span class="edit"><ins class="mark pen" style="--d:9.8s"><span class="sr">Draft 1, now marked </span>final</ins><del class="mark" style="--d:9.5s" aria-hidden="true">Draft 1<svg class="ink red scribble mark" style="--d:9.5s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span></p>
       <div class="switch" role="group" aria-label="Which version of this page to show">
         <button type="button" data-mode="draft" aria-pressed="true">Agent's draft</button>
         <button type="button" data-mode="reviewed" aria-pressed="false">Knut's review</button>
@@ -323,10 +340,11 @@ footer button:hover { background: var(--hl); color: var(--print); }
 
     <p class="lead intro">At <a href="https://www.quantfol.io/">Quantfolio</a>, I build tools and workflows that help our team support banks and wealth managers.</p>
 
-    <figure class="photo">
-      <span class="tape mark" style="--d:0s"></span>
+    <figure class="photo" data-step="photo" style="--d:8.5s">
+      <span class="tape"></span>
+      <svg class="hand" viewBox="0 0 160 160" aria-hidden="true"><path class="palm" d="M160 18 C140 26 122 38 108 52 C96 64 84 70 70 74 C56 78 40 82 30 88 C23 92 25 100 33 99 C44 97 58 92 70 90 C62 96 52 104 46 112 C42 118 48 124 54 120 C62 114 72 106 82 100 C78 108 72 116 70 122 C68 128 75 131 79 126 C84 119 90 110 96 104 C96 112 95 118 96 123 C97 129 104 129 105 123 C106 114 108 104 112 96 C122 92 134 84 160 74"/><path d="M70 90 C76 88 82 86 86 82 M82 100 C88 97 93 94 96 92 M96 104 C101 101 106 99 110 96 M33 99 C34 95 37 93 41 92"/></svg>
       <img src="img/knut.jpg" alt="Portrait of Knut Johnsen" width="480" height="480">
-      <figcaption class="mark pen" style="--d:.25s">me</figcaption>
+      <figcaption class="mark pen" style="--d:9.2s">me</figcaption>
       <svg class="doodle cat mark" style="--d:10s" viewBox="0 0 120 146" aria-hidden="true"><path pathLength="1" d="M33 47 C27 60 36 77 58 79 C82 81 96 66 91 48 C89 38 82 31 71 29 C60 26 46 27 37 34"/><path pathLength="1" style="--k:.4s" d="M31 44 C29 30 33 17 37 9 C42 16 46 23 51 31 M72 33 C77 24 83 15 90 7 C94 19 95 31 92 43"/><path pathLength="1" style="--k:.7s" d="M46 45 C45 48 46 51 47 53 M71 44 C73 46 73 50 71 52 M56 58 C59 57 62 57 64 58 C62 61 61 62 60 63 C59 61 57 60 56 58 M60 63 C59 69 52 70 49 65 M60 63 C62 69 69 69 72 64"/><path pathLength="1" style="--k:1s" d="M41 59 C33 56 25 54 15 53 M41 63 C33 65 26 67 18 71 M80 58 C88 55 96 53 106 50 M80 62 C88 63 97 65 105 69"/><path pathLength="1" style="--k:1.25s" d="M43 77 C30 88 27 106 36 114 C44 119 70 118 82 114 C95 108 93 88 79 77 M51 116 C50 110 50 104 52 98 M67 116 C68 110 68 105 66 99"/><path pathLength="1" style="--k:1.55s" d="M89 108 C101 111 112 104 111 93 C110 85 104 82 100 86"/><text x="62" y="143" text-anchor="middle" style="--k:1.9s">meow</text></svg>
     </figure>
   </header>
@@ -390,8 +408,8 @@ footer button:hover { background: var(--hl); color: var(--print); }
       <p class="more">More small things on <a href="https://github.com/knutcode?tab=repositories">GitHub</a>.</p>
       <p class="courses">Also finished:</p>
       <ul class="done">
-        <li><svg class="ink green mark" style="--d:9.4s" viewBox="0 0 26 22" aria-hidden="true"><path pathLength="1" d="M3 12 L10 19 L24 3"/></svg><a href="https://scrimba.com/certificate/uM7P24tG/gfrontend">The Frontend Developer Career Path</a><small>Scrimba</small></li>
-        <li><svg class="ink green mark" style="--d:9.8s" viewBox="0 0 26 22" aria-hidden="true"><path pathLength="1" d="M3 11 L9 19 L24 4"/></svg><a href="https://nsm.muniolms.com/no/pdf/diploma/9273b3cf-b6ac-47d3-9bea-06aedeac6117.pdf">NSM grunnprinsipper for IKT-sikkerhet</a><small>Norwegian National Security Authority</small></li>
+        <li><svg class="ink green mark" style="--d:9.4s" viewBox="0 0 26 22" aria-hidden="true"><path pathLength="1" d="M3 12 L10 19 L24 3"/></svg><a href="https://scrimba.com/certificate/uM7P24tG/gfrontend">The Frontend Developer Career Path</a><small>Scrimba, 2022</small></li>
+        <li><svg class="ink green mark" style="--d:9.8s" viewBox="0 0 26 22" aria-hidden="true"><path pathLength="1" d="M3 11 L9 19 L24 4"/></svg><a href="https://nsm.muniolms.com/no/pdf/diploma/9273b3cf-b6ac-47d3-9bea-06aedeac6117.pdf">NSM grunnprinsipper for IKT-sikkerhet</a><small>Norwegian National Security Authority, 2022</small></li>
       </ul>
     </div>
     <div class="margin">
@@ -510,25 +528,79 @@ footer button:hover { background: var(--hl); color: var(--print); }
   const press = mode => buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
 
   const secs = [...document.querySelectorAll('.sec')];
-  const SLOW = 1.25;
-  const span = el => still ? 0 : Math.max(0, ...[...el.querySelectorAll('.mark')].map(m => {
-    if (!m.getClientRects().length) return 0;                 // not shown at this width
-    let k = 0;
-    m.querySelectorAll('[style*="--k"]').forEach(c => k = Math.max(k, parseFloat(c.style.getPropertyValue('--k')) || 0));
-    return ((parseFloat(m.style.getPropertyValue('--d')) || 0) + k) * SLOW + 1;
-  }));
+
+  // ---- The pen: one stroke at a time. ----
+  // Every visible mark is split into strokes (each path of a drawing, each handwritten line, each
+  // scribble-out), ordered, and given its own start (--at) and length (--dur) so nothing overlaps.
+  // The hero follows its story (its --d values); everything else goes top to bottom.
+  const PACE = {
+    hero: { text: [260, .6, 1.3], path: [380, .25, 1], scribble: [650, .9, 1.5], gap: .12 },
+    page: { text: [520, .3, .85], path: [800, .1, .5], scribble: [1300, .35, .7], gap: .05 },
+  };
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const shown = el => el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+  const kOf = el => parseFloat(el.style.getPropertyValue('--k')) || 0;
+  const strokesOf = (svg, pace) => {
+    const vb = svg.viewBox.baseVal, scale = vb && vb.width ? svg.getBoundingClientRect().width / vb.width : 1;
+    const isScribble = svg.classList.contains('scribble');
+    return [...svg.querySelectorAll('path, text')].map((el, i) => ({ el, i, k: kOf(el) }))
+      .sort((a, b) => a.k - b.k || a.i - b.i)
+      .map(({ el }) => {
+        if (el.tagName === 'text') return { el, dur: .2 };
+        const [speed, lo, hi] = isScribble ? pace.scribble : pace.path;
+        let len = 0; try { len = el.getTotalLength() * scale; } catch {}
+        return { el, dur: clamp(len / speed, lo, hi) };
+      });
+  };
+  const unitsOf = (root, story) => {
+    const units = [];
+    const add = (el, key, strokes) => strokes.length && units.push({ el, key, strokes });
+    root.querySelectorAll('.mark, [data-step]').forEach(el => {
+      if (!shown(el)) return;
+      if (el.matches('del')) return;                                  // its scribble carries it
+      const r = el.getBoundingClientRect();
+      // an edit is "scribble, then the new word above it", wherever the new word sits
+      const del = el.matches('ins') ? el.parentElement.querySelector(':scope > del') : null;
+      const host = el.matches('svg.scribble') ? el.closest('del') : del;   // a scribble sits where its words are
+      const pos = host ? host.getBoundingClientRect() : r;
+      const key = story ? (parseFloat(el.style.getPropertyValue('--d')) || 0) + (del ? .01 : 0)
+                        : Math.round(pos.top / 6) * 1e5 + pos.left + (del ? .5 : 0);
+      if (el.matches('[data-step="photo"]')) add(el, key, [{ el, dur: 2.3, photo: true }]);
+      else if (el.matches('svg')) add(el, key, strokesOf(el, story ? PACE.hero : PACE.page));
+      else if (el.matches('.hl')) add(el, key, [{ el, dur: .45 }]);
+      else if (el.matches('.pen')) {
+        const [speed, lo, hi] = (story ? PACE.hero : PACE.page).text;
+        add(el, key, [{ el, dur: clamp(r.width / speed, lo, hi) }]);
+      }
+    });
+    return units.sort((a, b) => a.key - b.key);
+  };
+  // Lay the strokes of one part of the page end to end, starting `offset` seconds from now.
+  const schedule = (root, offset, story = false) => {
+    if (still) return 0;
+    const gap = (story ? PACE.hero : PACE.page).gap;
+    let at = 0;
+    unitsOf(root, story).forEach(u => u.strokes.forEach(s => {
+      s.el.style.setProperty('--at', (offset + at).toFixed(2) + 's');
+      s.el.style.setProperty('--dur', s.dur.toFixed(2) + 's');
+      const del = s.el.closest('svg.scribble') && s.el.closest('del.mark');
+      if (del) del.style.setProperty('--at', (offset + at + s.dur * .4).toFixed(2) + 's');
+      if (s.photo) s.el.querySelector('.tape')?.style.removeProperty('--at');
+      at += s.dur + gap;
+    }));
+    return at;
+  };
   let freeAt = 0;                                               // when the pen is next free
   const queue = (sec, from) => {
     const start = Math.max(from, freeAt);
-    sec.style.setProperty('--t0', (start - from) / 1000 + 's');
-    freeAt = start + span(sec) * 1000;
+    freeAt = start + schedule(sec, (start - from) / 1000) * 1000;
   };
 
   let pending, chosen = false;
   const review = lead => {
     clearTimeout(pending);
     const now = performance.now();
-    freeAt = now + (lead + span(hero)) * 1000;
+    freeAt = now + (lead + schedule(hero, lead, true)) * 1000;
     // sections on screen are redrawn after the hero; the rest wait until they are reached again
     secs.filter(s => s.classList.contains('seen')).forEach(s => {
       const r = s.getBoundingClientRect();
@@ -567,11 +639,8 @@ footer button:hover { background: var(--hl); color: var(--print); }
       if (s === e.target) break;
     }
     // a reader who has scrolled on is not kept waiting for marks they can no longer see
-    const now = performance.now(), wait = parseFloat(e.target.style.getPropertyValue('--t0')) || 0;
-    if (scrollY > 200 && wait > 2.5) {
-      e.target.style.setProperty('--t0', '2.5s');
-      freeAt = now + (2.5 + span(e.target)) * 1000;
-    }
+    const now = performance.now();
+    if (scrollY > 200 && freeAt - now > 4000) freeAt = now + (2 + schedule(e.target, 2)) * 1000;
   }), { rootMargin: '0px 0px -28% 0px', threshold: 0 });
 
   // The water level follows the scroll; the robot drinks it and fills up.

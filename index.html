@@ -35,7 +35,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   background: var(--paper); color: var(--print);
   font: 400 1.1875rem/1.62 "Newsreader", "Iowan Old Style", Georgia, serif;
-  font-optical-sizing: auto; overflow-x: clip;
+  font-optical-sizing: auto; overflow-x: hidden; overflow-x: clip;
   --t0: 0s;
 }
 body::before { /* paper grain */
@@ -86,10 +86,10 @@ body.go .ch { animation: show 1ms calc(var(--i) * 26ms) both; }
 
 /* ---------- edits ---------- */
 .edit { position: relative; display: inline-block; white-space: nowrap; }
-.edit del { position: relative; text-decoration: none; }
-.edit del svg { left: -.04em; top: 14%; width: calc(100% + .08em); height: 86%; }
+.edit del, del.strike { position: relative; text-decoration: none; }
+.edit del svg, del.strike svg { position: absolute; left: -.04em; top: 14%; width: calc(100% + .08em); height: 86%; }
 .bar svg.ink.red path { stroke-width: 1.5px; }
-svg.ink.red path { stroke: var(--red); stroke-width: clamp(1.7px, .16vw + 1.1px, 3.3px); }
+svg.ink.red path { stroke: var(--red); stroke-width: clamp(1.4px, .12vw + 1px, 2.6px); }
 body.reviewed .seen svg.scribble.mark path { animation-duration: 1.7s; animation-timing-function: linear; }
 svg.ink.green path, .doodle .green { stroke: var(--green); }
 .edit ins { position: absolute; left: .04em; bottom: 74%; font-size: .86em; line-height: 1; rotate: -2.2deg; transform-origin: left bottom; white-space: nowrap; }
@@ -112,11 +112,11 @@ svg.ink.green path, .doodle .green { stroke: var(--green); }
   font-weight: 600; font-size: clamp(2.3rem, 6.6vw, 5.4rem); line-height: 1.5; letter-spacing: -.022em;
 }
 .proof .line { display: block; }
-.proof .add { margin-top: .16em; padding-left: .3em; }
-.ring { position: relative; display: inline-block; }
-.proof .add { position: relative; width: max-content; max-width: 100%; }
-.ring ins { font-size: 1.06em; line-height: 1; display: inline-block; rotate: -1.5deg; }
-.loop { inset: -.14em -.32em -.2em -.3em; width: calc(100% + .62em); height: calc(100% + .34em); }
+.proof .small { font-size: .5em; letter-spacing: -.012em; margin-top: .55em; }
+.proof .small .edit ins { font-size: 1.25em; bottom: 62%; }
+.proof .aside { display: inline-block; margin-left: .7em; font-size: 1.05em; rotate: -3deg; white-space: nowrap; vertical-align: .1em; }
+.signoff .cat { position: relative; display: none; width: 2em; margin-right: auto; margin-left: 30%; rotate: -6deg; align-self: center; }
+@media (min-width: 58rem) { .signoff .cat { display: block; } }
 
 .signoff { display: flex; justify-content: flex-end; align-items: baseline; gap: 1.2rem; margin-top: clamp(.5rem, 2vw, 1.25rem); padding-right: .75rem; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1; }
 .sig { position: relative; font-size: 1.9em; rotate: -5deg; padding-inline: .1em .2em; }
@@ -127,7 +127,7 @@ svg.ink.green path, .doodle .green { stroke: var(--green); }
 .photo .tape { position: absolute; top: -.8rem; left: 50%; width: 5rem; height: 1.6rem; margin-left: -2.5rem; rotate: -5deg; background: rgb(255 236 92 / .75); mix-blend-mode: multiply; }
 .photo .pen { position: absolute; left: 0; right: 0; bottom: .3rem; text-align: center; font-size: 1.9rem; line-height: 1; }
 
-.intro { max-width: 39rem; margin-top: clamp(1.75rem, 4vw, 3rem); }
+.intro { max-width: 39rem; margin-top: clamp(1rem, 2.5vw, 2rem); }
 
 /* ---------- doodles along the edge of the page ---------- */
 .doodle { position: absolute; overflow: visible; pointer-events: none; mix-blend-mode: multiply; height: auto; display: none; }
@@ -137,11 +137,11 @@ svg.ink.green path, .doodle .green { stroke: var(--green); }
 .doodle text { font-family: "Reenie Beanie", cursive; font-size: 36px; fill: var(--pen); }
 html.js .doodle.mark text { opacity: 0; }
 body.reviewed .seen .doodle.mark text { animation: show .35s calc(var(--delay) + var(--k, 0s) * 1.25) both; }
-.sun { right: 0; top: 2.75rem; width: 6rem; rotate: -8deg; }
-.robot { right: .5rem; top: 6.5rem; width: 6.75rem; rotate: -5deg; }
-.ttt { right: 5rem; top: 10.5rem; width: 7.75rem; rotate: 5deg; }
-.plane { right: 1.5rem; top: 3.5rem; width: 5.5rem; rotate: -4deg; }
-@media (min-width: 58rem) { .ring ~ .cat { display: block; left: calc(100% + .7em); top: -.35em; width: 1.5em; rotate: 6deg; } }
+.sun { right: 2.5rem; top: 3.5rem; width: 5.5rem; rotate: -8deg; }
+.margin > .robot { position: relative; display: none; width: 6.5rem; margin: 1.4rem 0 0 4rem; rotate: -5deg; }
+@media (min-width: 58rem) { .margin > .robot { display: block; } }
+.ttt { right: 6rem; top: 10.5rem; width: 7.75rem; rotate: 5deg; }
+.plane { right: 3rem; top: 3.5rem; width: 5.5rem; rotate: -4deg; }
 @media (min-width: 80rem) { .sec > .doodle { display: block; } }
 .okcheck { position: relative; display: inline-block; width: 1.1em; height: 1em; align-self: center; }
 .okcheck svg { inset: 0; width: 100%; height: 100%; }
@@ -150,7 +150,7 @@ body.reviewed .seen .doodle.mark text { animation: show .35s calc(var(--delay) +
 .tide { position: fixed; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; z-index: 4; --p: 0; --sea: rgb(27 59 209 / .11); transition: opacity .5s; }
 html.js body:not(.reviewed) .tide, .tide.still { opacity: 0; }
 .water {
-  position: absolute; left: 0; right: 0; bottom: 0; height: clamp(3.4rem, 10vh, 6.5rem);
+  position: absolute; left: 0; right: 0; bottom: 0; height: clamp(2.8rem, 8vh, 5rem);
   transform: translateY(calc(var(--p) * 104%)); will-change: transform; mix-blend-mode: multiply;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26' viewBox='0 0 160 26'%3E%3Cpath d='M0 14 C14 4 27 5 40 13 C54 22 67 21 80 12 C94 3 107 5 120 14 C133 22 147 21 160 14 L160 26 L0 26 Z' fill='rgb(27 59 209 / .11)'/%3E%3Cpath d='M0 14 C14 4 27 5 40 13 C54 22 67 21 80 12 C94 3 107 5 120 14 C133 22 147 21 160 14' fill='none' stroke='%231B3BD1' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0 / 160px 26px,
@@ -158,8 +158,9 @@ html.js body:not(.reviewed) .tide, .tide.still { opacity: 0; }
     linear-gradient(var(--sea), var(--sea)) no-repeat 0 25px / 100% 100%;
 }
 .water { animation: waves 9s linear infinite; }
+.tide.dry .water, .tide.still .water, body:not(.reviewed) .water { animation-play-state: paused; }
 @keyframes waves { from { background-position: 0 0, 0 30px, 0 25px; } to { background-position: 160px 0, -220px 30px, 0 25px; } }
-.sipper { position: absolute; right: clamp(.75rem, 4vw, 4rem); bottom: 0; width: clamp(5rem, 8vw, 7.5rem); transform: translateY(calc((1 - min(1, var(--p) * 30)) * 115%)); transition: transform .5s; }
+.sipper { position: absolute; right: clamp(.75rem, 4vw, 4rem); bottom: .75rem; width: clamp(5rem, 8vw, 7.5rem); transform: translateY(calc((1 - min(1, var(--p) * 30)) * 115%)); transition: transform .5s; }
 .sipper svg { display: block; width: 100%; height: auto; overflow: visible; }
 .sipper path { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .sipper .belly { fill: rgb(27 59 209 / .3); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--p)); }
@@ -184,20 +185,28 @@ html.js body:not(.reviewed) .tide, .tide.still { opacity: 0; }
 .sketch text { font-family: "Reenie Beanie", cursive; font-size: 27px; fill: var(--pen); }
 
 /* a reply an agent drafted, as it left my desk */
-.sec.eg { padding-top: 2.25rem; align-items: center; }
-.eg > p { grid-column: 1 / -1; color: var(--grey); font-style: italic; margin-bottom: 1rem; }
-.slip { position: relative; background: #fff; padding: 1.4rem 1.6rem 1.5rem; rotate: -.7deg; font-size: 1.08rem; line-height: 1.55; box-shadow: 0 1px 2px rgb(20 22 30 / .14), 0 14px 28px -16px rgb(20 22 30 / .35); max-width: 34rem; }
-.slip { --faded: #6F747D; }
-.slip p + p { margin-top: .7rem; }
-.slip .pen { display: block; font-size: 1.85rem; line-height: 1; rotate: -1.2deg; margin: .9rem 0 .35rem .2rem; }
-.slip .pen + p { margin-top: 0; }
-.slip .send { margin: .4rem 0 0; text-align: right; rotate: -3deg; font-size: 2.1rem; }
-.eg .note { margin-top: 1rem; }
 
 .kit { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem 1.75rem; margin-top: 1.4rem; }
 .kit dt { color: var(--grey); font-style: italic; }
 .kit dd { font-weight: 500; }
 
+.built { list-style: none; padding: 0; margin: .4rem 0 0; }
+.built li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.25rem; padding-block: 1.4rem; border-bottom: 1px solid var(--rule); }
+.built li:first-child { padding-top: .6rem; }
+.built b { display: block; font-weight: 600; font-size: 1.3rem; letter-spacing: -.01em; }
+.built p { margin-top: .9rem; line-height: 1.55; }
+.built p .edit ins { font-size: 1.45em; bottom: 52%; }
+.built p .edit del { color: var(--faded); }
+.built p .edit { margin-inline: .2em; }
+.built a { display: inline-block; margin-top: .35rem; padding-block: .45rem; }
+.thumb { width: 5rem; height: auto; overflow: visible; margin-top: .3rem; }
+.thumb g { filter: url(#wobble); }
+.thumb path { fill: none; stroke: var(--pen); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
+.thumb path.r { stroke: var(--red); } .thumb path.g { stroke: var(--green); }
+html.js .thumb.mark path { stroke-dashoffset: 1.05; }
+body.reviewed .seen .thumb.mark path { animation: draw 1s calc(var(--delay) + var(--k, 0s) * 1.25) cubic-bezier(.4,0,.2,1) both; }
+.note .then { display: block; margin: .1em 0 0 3.2em; }
+.small-note { font-size: clamp(1.6rem, 2vw, 1.9rem) !important; margin-top: 7rem; max-width: 11em; rotate: 2deg !important; }
 .works { list-style: none; padding: 0; margin-top: 1.2rem; border-top: 1px solid var(--rule); }
 .works li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.5rem; padding-block: .7rem; border-bottom: 1px solid var(--rule); align-items: baseline; }
 .works b { font-weight: 600; justify-self: start; background-image: linear-gradient(var(--hl), var(--hl)); background-repeat: no-repeat; background-position: 0 62%; background-size: 0% 82%; transition: background-size .35s ease-out; padding-inline: .12em; margin-inline: -.12em; border-radius: .2em .5em .25em .6em; }
@@ -207,7 +216,7 @@ html.js body:not(.reviewed) .tide, .tide.still { opacity: 0; }
 .works nav a { padding: .55rem .35rem; }
 .more { margin-top: 1rem; }
 
-.courses { margin-top: 2rem !important; }
+.courses { margin-top: 2rem !important; color: var(--grey); }
 .done { list-style: none; padding: 0; margin-top: .7rem; }
 .done li { position: relative; padding-left: 2.2rem; }
 .done li + li { margin-top: .6rem; }
@@ -217,7 +226,7 @@ html.js body:not(.reviewed) .tide, .tide.still { opacity: 0; }
 .mail { font-weight: 600; font-size: clamp(1.45rem, 4.4vw, 2.9rem); line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .mail a { text-decoration-thickness: .06em; }
 .reach { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-top: 1.1rem; list-style: none; padding: 0; }
-.reach a { display: inline-block; padding-block: .45rem; }
+.reach a { display: inline-block; padding-block: .65rem; }
 .answer { display: flex; align-items: flex-start; gap: .5rem; }
 .margin { min-height: 1px; }
 .answer svg.ink { position: static; flex: none; width: 2.6rem; height: 1.7rem; margin-top: .5rem; }
@@ -231,31 +240,42 @@ footer button:hover { background: var(--hl); color: var(--print); }
   .margin { margin-top: 1.6rem; }
   .sketch { margin-top: 0; }
   .proof { line-height: 1.62; }
+  .proof .small { font-size: .64em; }
+  .proof .aside { display: block; margin: .3em 0 0 .2em; font-size: 1.3em; }
   .photo { position: relative; right: auto; top: auto; width: min(12rem, 60vw); margin: 2.5rem 0 0 .5rem; }
   .intro { margin-top: 2rem; }
   .bar .edit ins { font-size: 2em; left: 108%; }
   .works li { grid-template-columns: minmax(0, 1fr); }
+  .built li { grid-template-columns: 3.5rem minmax(0, 1fr); gap: .9rem; }
+  .thumb { width: 3.5rem; }
+  .small-note { margin-top: 1.5rem; }
   .works nav { grid-column: 1; grid-row: auto; margin: .1rem 0 0 -.35rem; }
   .answer svg.ink { scale: 1 -1; rotate: 90deg; margin-top: 0; }
   .photo .cat { display: block; left: calc(100% + 1.5rem); top: 18%; width: 6rem; rotate: 5deg; }
 }
 @media (max-width: 26rem) {
   .bar { font-size: .95rem; }
+  .bar .edit ins { font-size: 1.7em; left: 104%; }
+  .proof { font-size: clamp(1.9rem, 9vw, 2.3rem); }
+  .proof .aside { display: block; margin: .3em 0 0 .2em; font-size: 1.3em; }
   .switch button { padding-inline: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .water { animation: none; }
+  /* without motion, the reviewed page is simply shown finished */
+  body.reviewed .pen.mark { clip-path: none !important; }
+  body.reviewed svg.mark path { stroke-dashoffset: 0 !important; }
+  body.reviewed .sketch.mark text, body.reviewed .doodle.mark text, body.reviewed .tape.mark { opacity: 1 !important; }
+  body.reviewed del.mark { color: var(--faded); }
+  body.reviewed .hl.mark { background-size: 100% var(--bh) !important; }
+  .ch { opacity: 1 !important; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; }
 }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="rough" x="-5%" y="-200%" width="110%" height="500%">
-    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
-  </filter>
   <filter id="wobble" x="-15%" y="-15%" width="130%" height="130%">
     <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="11" result="n"/>
     <feDisplacementMap in="SourceGraphic" in2="n" scale="4.5"/>
@@ -266,7 +286,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
 
   <header class="hero">
     <div class="bar">
-      <p><span class="edit"><ins class="mark pen" style="--d:10.9s"><span class="sr">Draft 1, now marked </span>final</ins><del class="mark" style="--d:10.4s" aria-hidden="true">Draft 1<svg class="ink red scribble mark" style="--d:10.4s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span></p>
+      <p><span class="edit"><ins class="mark pen" style="--d:11.4s"><span class="sr">Draft 1, now marked </span>final</ins><del class="mark" style="--d:10.9s" aria-hidden="true">Draft 1<svg class="ink red scribble mark" style="--d:10.9s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span></p>
       <div class="switch" role="group" aria-label="Which version of this page to show">
         <button type="button" data-mode="draft" aria-pressed="true">Agent's draft</button>
         <button type="button" data-mode="reviewed" aria-pressed="false">Knut's review</button>
@@ -274,19 +294,20 @@ footer button:hover { background: var(--hl); color: var(--print); }
     </div>
 
     <h1 class="proof">
-      <span class="sr">Knut Johnsen works in Customer Success. His agents do the groundwork. He makes the calls.</span>
+      <span class="sr">Knut Johnsen works in Customer Success. His agents do the groundwork. This page was drafted by AI, then edited until it was true.</span>
       <span aria-hidden="true">
         <span class="line type">Knut Johnsen</span>
         <span class="line type"><span class="edit"><ins class="mark pen" style="--d:1.9s">works in Customer Success</ins><del class="mark" style="--d:1s">is an AI visionary<svg class="ink red scribble mark" style="--d:1s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span>.</span>
         <span class="line type">His agents <span class="edit"><ins class="mark pen" style="--d:3.8s">do the groundwork</ins><del class="mark" style="--d:2.9s">run everything<svg class="ink red scribble mark" style="--d:2.9s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span>.</span>
-        <span class="line add"><span class="ring"><ins class="mark pen" style="--d:4.8s">He makes the calls.</ins><svg class="ink loop mark" style="--d:5.6s" viewBox="0 0 300 100" preserveAspectRatio="none"><path pathLength="1" d="M62 24 C128 3 256 3 287 40 C312 80 196 100 112 95 C40 92 -8 72 8 44 C16 30 36 30 76 20"/></svg></span><svg class="doodle cat mark" style="--d:6.4s" viewBox="0 0 120 146" aria-hidden="true"><path pathLength="1" d="M33 47 C27 60 36 77 58 79 C82 81 96 66 91 48 C89 38 82 31 71 29 C60 26 46 27 37 34"/><path pathLength="1" style="--k:.4s" d="M31 44 C29 30 33 17 37 9 C42 16 46 23 51 31 M72 33 C77 24 83 15 90 7 C94 19 95 31 92 43"/><path pathLength="1" style="--k:.7s" d="M46 45 C45 48 46 51 47 53 M71 44 C73 46 73 50 71 52 M56 58 C59 57 62 57 64 58 C62 61 61 62 60 63 C59 61 57 60 56 58 M60 63 C59 69 52 70 49 65 M60 63 C62 69 69 69 72 64"/><path pathLength="1" style="--k:1s" d="M41 59 C33 56 25 54 15 53 M41 63 C33 65 26 67 18 71 M80 58 C88 55 96 53 106 50 M80 62 C88 63 97 65 105 69"/><path pathLength="1" style="--k:1.25s" d="M43 77 C30 88 27 106 36 114 C44 119 70 118 82 114 C95 108 93 88 79 77 M51 116 C50 110 50 104 52 98 M67 116 C68 110 68 105 66 99"/><path pathLength="1" style="--k:1.55s" d="M89 108 C101 111 112 104 111 93 C110 85 104 82 100 86"/><text x="62" y="143" text-anchor="middle" style="--k:1.9s">meow</text></svg></span>
+        <span class="line type small">This page was <span class="edit"><ins class="mark pen" style="--d:5.6s">drafted</ins><del class="mark" style="--d:4.8s">written<svg class="ink red scribble mark" style="--d:4.8s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span> by AI.<span class="aside mark pen" style="--d:6.3s">then edited until it was true.</span></span>
       </span>
     </h1>
 
     <p class="signoff" aria-hidden="true">
-      <span class="okcheck"><svg class="ink green mark" style="--d:8.6s" viewBox="0 0 26 22"><path pathLength="1" d="M3 12 L10 19 L24 3"/></svg></span>
-      <span class="mark pen" style="--d:8.9s">ok to publish.</span>
-      <span class="sig mark pen" style="--d:9.4s">Knut<svg class="ink mark" style="--d:9.9s" viewBox="0 0 160 20" preserveAspectRatio="none"><path pathLength="1" d="M4 12 C42 2 96 18 156 5"/></svg></span>
+      <svg class="doodle cat mark" style="--d:7.2s" viewBox="0 0 120 146" aria-hidden="true"><path pathLength="1" d="M33 47 C27 60 36 77 58 79 C82 81 96 66 91 48 C89 38 82 31 71 29 C60 26 46 27 37 34"/><path pathLength="1" style="--k:.4s" d="M31 44 C29 30 33 17 37 9 C42 16 46 23 51 31 M72 33 C77 24 83 15 90 7 C94 19 95 31 92 43"/><path pathLength="1" style="--k:.7s" d="M46 45 C45 48 46 51 47 53 M71 44 C73 46 73 50 71 52 M56 58 C59 57 62 57 64 58 C62 61 61 62 60 63 C59 61 57 60 56 58 M60 63 C59 69 52 70 49 65 M60 63 C62 69 69 69 72 64"/><path pathLength="1" style="--k:1s" d="M41 59 C33 56 25 54 15 53 M41 63 C33 65 26 67 18 71 M80 58 C88 55 96 53 106 50 M80 62 C88 63 97 65 105 69"/><path pathLength="1" style="--k:1.25s" d="M43 77 C30 88 27 106 36 114 C44 119 70 118 82 114 C95 108 93 88 79 77 M51 116 C50 110 50 104 52 98 M67 116 C68 110 68 105 66 99"/><path pathLength="1" style="--k:1.55s" d="M89 108 C101 111 112 104 111 93 C110 85 104 82 100 86"/><text x="62" y="143" text-anchor="middle" style="--k:1.9s">meow</text></svg>
+      <span class="okcheck"><svg class="ink green mark" style="--d:9.1s" viewBox="0 0 26 22"><path pathLength="1" d="M3 12 L10 19 L24 3"/></svg></span>
+      <span class="mark pen" style="--d:9.4s">ok to publish.</span>
+      <span class="sig mark pen" style="--d:9.9s">Knut<svg class="ink mark" style="--d:10.4s" viewBox="0 0 160 20" preserveAspectRatio="none"><path pathLength="1" d="M4 12 C42 2 96 18 156 5"/></svg></span>
     </p>
 
     <p class="lead intro">At <a href="https://www.quantfol.io/">Quantfolio</a> in Bergen, I build the tools and workflows that help our team support banks and wealth managers.</p>
@@ -305,7 +326,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
     <div class="main">
       <p class="lead">I work with AI agents and automations, set up around how our team works.</p>
       <p>They take care of repetitive groundwork, which frees up my time for customers, priorities and decisions.</p>
-      <p>The setup is human-in-the-loop: <span class="hl mark" style="--d:6.4s">I stay in charge</span>, results get checked, and I automate the routine work where it pays off.</p>
+      <p>The setup is human-in-the-loop: <span class="hl mark" style="--d:6.4s">I stay in charge</span>, I check what comes back, and I automate the routine work where it pays off.</p>
     </div>
     <div class="margin">
       <svg class="sketch mark" style="--d:1.1s" viewBox="0 0 350 250" role="img" aria-label="A hand-drawn sketch: agents hand drafts to me. If I say not yet, it goes back to them. When I approve, it is done.">
@@ -329,8 +350,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
 
 
   <section class="sec" id="kit">
-    <svg class="doodle robot mark" style="--d:1.9s" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M22 31 C40 29 62 30 80 28 C82 40 81 52 82 63 C62 65 40 64 21 66 C20 54 21 42 22 31"/><path pathLength="1" style="--k:.5s" d="M21 43 L9 44 L10 54 L21 53 M81 41 L93 40 L93 51 L82 51"/><path pathLength="1" style="--k:.9s; stroke-width: 4" d="M38 38 L38 49 M64 37 L64 48"/><path pathLength="1" style="--k:1.3s" d="M27 66 L27 80 L33 80 L33 65 M40 65 L40 79 L46 79 L46 65 M57 64 L57 78 L63 78 L63 64 M70 64 L70 78 L76 78 L76 63"/></svg>
-    <h2>What I work with</h2>
+        <h2>What I work with</h2>
     <div class="main">
       <p class="lead">Agents where they help, then whatever the job needs.</p>
       <dl class="kit">
@@ -340,8 +360,9 @@ footer button:hover { background: var(--hl); color: var(--print); }
       </dl>
     </div>
     <div class="margin">
-      <span class="note mark pen" style="--d:0s">the tools change.</span>
-      <span class="note mark pen" style="--d:.9s">the way of working doesn't.</span>
+      <span class="note mark pen" style="--d:0s">the tools change every month.</span>
+      <span class="note"><span class="mark pen" style="--d:.9s">the way I work <del class="strike">doesn't.<svg class="ink red scribble mark" style="--d:2.1s" viewBox="0 0 300 40"><path pathLength="1" d="M0 20 L300 20"/></svg></del></span> <span class="mark pen then" style="--d:2.8s">changes with them.</span></span>
+      <svg class="doodle robot mark" style="--d:3.6s" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M22 35 C40 33 62 34 80 32 C82 44 81 56 82 67 C62 69 40 68 21 70 C20 58 21 46 22 35"/><path pathLength="1" style="--k:.5s" d="M21 50 C13 48 9 41 10 33 M10 33 C6 29 5 24 7 20 M10 33 C14 30 17 26 16 21 M81 48 C89 46 93 39 92 31 M92 31 C88 27 88 22 90 18 M92 31 C96 28 99 24 98 19"/><path pathLength="1" style="--k:.9s; stroke-width: 4" d="M38 42 L38 53 M64 41 L64 52"/><path pathLength="1" style="--k:1.3s" d="M27 70 L25 84 M38 69 L38 84 M62 68 L63 83 M74 68 L77 82"/></svg>
     </div>
   </section>
 
@@ -386,7 +407,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
   </section>
 
   <footer>
-    <span>Drafted by an agent, reviewed by Knut. Bergen, 2026.</span>
+    <span>Drafted by an agent, corrected by Knut. Bergen, 2026.</span>
     <button type="button" id="replay">Watch the review again</button>
   </footer>
 </div>
@@ -394,7 +415,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
 <div class="tide" aria-hidden="true">
   <div class="water"></div>
   <div class="sipper">
-    <p class="pen quip">relax. your burger drank more than this.</p>
+    <p class="pen quip">relax. one burger drinks more than this.</p>
     <svg viewBox="0 0 120 132">
       <rect class="belly" x="40" y="63" width="42" height="45"/>
       <g filter="url(#wobble)">
@@ -440,18 +461,18 @@ footer button:hover { background: var(--hl); color: var(--print); }
     if (!w || !h) return;
     let s = seed * 9973 + 71;
     const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-    const base = Math.max(8, h * .5), pts = [];
+    const small = h < 26, base = small ? Math.max(11, h * .95) : Math.max(8, h * .64), pts = [];
     const tilt = (r() - .5) * h * .22;
     const zig = (from, to, loose) => {
       const dir = to > from ? 1 : -1;
       for (let x = from, up = r() > .5; dir * (to - x) > 0; up = !up) {
-        const y = up ? -.34 + .34 * r() : .82 + .4 * r();
+        const y = up ? .02 + .18 * r() : .8 + .2 * r();
         pts.push([x + (r() - .5) * base * .5, h * y + tilt * (x / w - .5) * 2]);
         x += dir * base * loose * (.28 + .5 * r());
       }
     };
     zig(-base * .2, w + base * .15, 1);          // across
-    zig(w - base * .3, w * (.25 + .3 * r()), 1.7); // and part of the way back, looser
+    if (!small) zig(w - base * .3, w * (.25 + .3 * r()), 1.7); // and part of the way back, looser
     let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
     for (let i = 1; i < pts.length - 1; i++)
       d += ` Q${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${((pts[i][0] + pts[i + 1][0]) / 2).toFixed(1)} ${((pts[i][1] + pts[i + 1][1]) / 2).toFixed(1)}`;
@@ -470,7 +491,8 @@ footer button:hover { background: var(--hl); color: var(--print); }
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     paths.forEach(([p, d]) => { let k = 0; p.setAttribute('d', d.replace(/-?\d+(\.\d+)?/g, v => (+v * (k++ % 2 ? h / bh : w / bw)).toFixed(1))); });
   }); };
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 120); });
+  let rt, lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(fit, 120); });
 
   const buttons = document.querySelectorAll('.switch button');
   const press = mode => buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
@@ -495,7 +517,12 @@ footer button:hover { background: var(--hl); color: var(--print); }
     clearTimeout(pending);
     const now = performance.now();
     freeAt = now + (lead + span(hero)) * 1000;
-    secs.filter(s => s.classList.contains('seen')).forEach(s => queue(s, now));
+    // sections on screen are redrawn after the hero; the rest wait until they are reached again
+    secs.filter(s => s.classList.contains('seen')).forEach(s => {
+      const r = s.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) queue(s, now);
+      else { s.classList.remove('seen'); io.observe(s); }
+    });
     body.style.setProperty('--t0', lead + 's');
     body.classList.remove('reviewed');
     void body.offsetWidth;            // restart the pen
@@ -512,7 +539,10 @@ footer button:hover { background: var(--hl); color: var(--print); }
   document.getElementById('replay').addEventListener('click', () => {
     chosen = true;
     scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
-    draft(); pending = setTimeout(() => review(.2), still ? 0 : 700);
+    draft();
+    const go = () => { removeEventListener('scrollend', go); clearTimeout(pending); review(.2); };
+    if (still || scrollY === 0) return go();
+    addEventListener('scrollend', go); pending = setTimeout(go, 1200);   // after the scroll back up
   });
 
   // Pen marks further down are drawn when the reader actually reaches them.
@@ -534,11 +564,13 @@ footer button:hover { background: var(--hl); color: var(--print); }
 
   // The water level follows the scroll; the robot drinks it and fills up.
   const tide = document.querySelector('.tide');
-  let slurp;
+  let slurp, started = false;
+  const forced = parseFloat(new URLSearchParams(location.search).get('tide'));   // ?tide=0.5 shows a level without scrolling
   const drink = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
-    const fixed = new URLSearchParams(location.search).get('tide');   // ?tide=0.5 shows a level without scrolling
-    const p = fixed !== null ? +fixed : max > 60 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const p = Number.isFinite(forced) ? Math.min(1, Math.max(0, forced)) : max > 60 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    // at the very bottom, anything a tall window never let the observer catch is drawn too
+    if (started && p > .97) secs.forEach(s => { if (!s.classList.contains('seen')) { queue(s, performance.now()); s.classList.add('seen'); io.unobserve(s); } });
     tide.style.setProperty('--p', p.toFixed(3));
     tide.classList.toggle('still', max <= 60);
     tide.classList.toggle('dry', p > .97);
@@ -549,17 +581,19 @@ footer button:hover { background: var(--hl); color: var(--print); }
   drink();
 
   const start = () => {
-    fit();
+    started = true;
+    fit(); drink();
     hero.classList.add('seen');
     body.classList.add('go');
     if (chosen) { secs.forEach(s => io.observe(s)); return; }
     if (location.hash === '#draft') { secs.forEach(s => io.observe(s)); return draft(); }
     review(still ? 0 : n * .026 + .6);
+    if (still) secs.forEach(s => s.classList.add('seen'));   // nothing to wait for without motion
     secs.forEach(s => io.observe(s));
   };
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
   Promise.race([fonts, new Promise(r => setTimeout(r, 1800))]).then(start);
-  fonts.then(fit);
+  fonts.then(() => { fit(); drink(); });
 })();
 </script>
 </body>

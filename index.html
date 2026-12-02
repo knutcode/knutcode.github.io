@@ -165,7 +165,9 @@ html.js .doodle.mark text { opacity: 0; }
 .sun { right: 2.5rem; top: 3.5rem; width: 5.5rem; rotate: -8deg; }
 .margin > .robot { position: relative; display: none; width: 6.5rem; margin: 1.4rem 0 0 4rem; rotate: -5deg; }
 @media (min-width: 58rem) { .margin > .robot { display: block; } }
-.ttt { right: 6rem; top: 10.5rem; width: 7.75rem; rotate: 5deg; }
+.margin > .ttt { position: relative; display: none; width: min(15rem, 100%); margin: 2.2rem 0 0 -1rem; rotate: 4deg; }
+@media (min-width: 58rem) { .margin > .ttt { display: block; } }
+.ttt path { stroke-width: 1.15; }
 .plane { right: 3rem; top: 3.5rem; width: 5.5rem; rotate: -4deg; }
 @media (min-width: 80rem) { .sec > .doodle { display: block; } }
 .okcheck { position: relative; display: inline-block; width: 1.1em; height: 1em; align-self: center; }
@@ -396,7 +398,6 @@ footer button:hover { background: var(--hl); color: var(--print); }
   </section>
 
   <section class="sec" id="built">
-    <svg class="doodle ttt mark" style="--d:1.8s" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M37 8 C40 30 34 62 38 94 M66 12 C62 36 68 60 63 89 M8 38 C30 34 64 40 93 34 M12 64 C36 68 58 61 89 67"/><path pathLength="1" style="--k:.7s" d="M45 44 L57 57 M58 43 L46 58"/><path pathLength="1" style="--k:1s" d="M53 13 C44 12 42 28 51 30 C61 31 62 15 49 13"/><path pathLength="1" style="--k:1.3s" d="M14 14 L28 28 M29 13 L15 30"/><path pathLength="1" style="--k:1.6s" d="M23 43 C13 44 13 58 22 59 C32 59 31 44 19 44"/><path pathLength="1" style="--k:1.9s" d="M72 72 L85 86 M87 71 L74 88"/><path pathLength="1" class="red" style="--k:2.4s" d="M7 5 C36 38 62 60 96 95"/></svg>
     <h2>Things I've built</h2>
     <div class="main">
       <ul class="built">
@@ -413,9 +414,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
       </ul>
     </div>
     <div class="margin">
-      <span class="note mark pen" style="--d:0s">proud of these.</span>
-      <span class="note mark pen" style="--d:.8s">ask me about them.</span>
-      <span class="note small-note mark pen" style="--d:8.6s">also: a 3D game from a hackathon. ask for a demo.</span>
+    <svg class="doodle ttt mark" style="--d:1.8s" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M37 8 C40 30 34 62 38 94 M66 12 C62 36 68 60 63 89 M8 38 C30 34 64 40 93 34 M12 64 C36 68 58 61 89 67"/><path pathLength="1" style="--k:.7s" d="M45 44 L57 57 M58 43 L46 58"/><path pathLength="1" style="--k:1s" d="M53 13 C44 12 42 28 51 30 C61 31 62 15 49 13"/><path pathLength="1" style="--k:1.3s" d="M14 14 L28 28 M29 13 L15 30"/><path pathLength="1" style="--k:1.6s" d="M23 43 C13 44 13 58 22 59 C32 59 31 44 19 44"/><path pathLength="1" style="--k:1.9s" d="M72 72 L85 86 M87 71 L74 88"/><path pathLength="1" class="red" style="--k:2.4s" d="M7 5 C36 38 62 60 96 95"/></svg>
     </div>
   </section>
 

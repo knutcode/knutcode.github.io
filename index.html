@@ -89,9 +89,6 @@ body.reviewed .seen .hl.mark { animation: line var(--dur, .4s) var(--at, 0s) eas
 @keyframes line   { to { background-size: 100% var(--bh); } }
 @keyframes show   { to { opacity: 1; } }
 
-/* the agent types the draft */
-html.js .ch { opacity: 0; }
-body.go .ch { animation: show 1ms calc(var(--i) * 26ms) both; }
 
 /* ---------- edits ---------- */
 .edit { position: relative; display: inline-block; white-space: nowrap; }
@@ -300,7 +297,6 @@ footer button:hover { background: var(--hl); color: var(--print); }
   body.reviewed .photo { opacity: 1 !important; }
   body.reviewed .photo .tape { transform: none !important; }
   .photo .hand { display: none; }
-  .ch { opacity: 1 !important; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; }
 }
 </style>
@@ -464,24 +460,6 @@ footer button:hover { background: var(--hl); color: var(--print); }
   const body = document.body;
   const hero = document.querySelector('.hero');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Split the printed draft into characters so it can be typed out.
-  let n = 0;
-  document.querySelectorAll('.type').forEach(line => {
-    const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('ins')) nodes.push(walker.currentNode);
-    nodes.forEach(node => {
-      const frag = document.createDocumentFragment();
-      for (const c of node.textContent) {
-        if (c === ' ') { frag.append(' '); continue; }
-        const s = document.createElement('span');
-        s.className = 'ch'; s.style.setProperty('--i', n++); s.textContent = c;
-        frag.append(s);
-      }
-      node.replaceWith(frag);
-    });
-  });
 
   // Pen strokes are drawn in real pixels so the line keeps one weight at any size.
   // Crossings-out are scribbled at the size they end up, so the zigzag keeps one rhythm.
@@ -667,7 +645,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
     body.classList.add('go');
     if (chosen) { secs.forEach(s => io.observe(s)); return; }
     if (location.hash === '#draft') { secs.forEach(s => io.observe(s)); return draft(); }
-    review(still ? 0 : n * .026 + .6);
+    review(still ? 0 : .5);   // the printed draft is simply there; the pen starts almost at once
     if (still) secs.forEach(s => s.classList.add('seen'));   // nothing to wait for without motion
     secs.forEach(s => io.observe(s));
   };

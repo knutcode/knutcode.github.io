@@ -77,6 +77,13 @@ html.js .sketch.mark text { opacity: 0; }
 html:not(.js) .switch, html:not(.js) #replay { display: none; }
 /* drawings that were there before the pen came by still belong to Knut, not to the agent's draft */
 html.js body:not(.reviewed) .predrawn { visibility: hidden; }
+/* below the hero nothing is animated: in Knut's review every mark there is simply already drawn */
+body.reviewed .sec .mark, body.reviewed .sec .mark path, body.reviewed .sec .mark text { animation: none !important; }
+body.reviewed .sec .pen.mark { clip-path: none; }
+body.reviewed .sec svg.mark path { stroke-dashoffset: 0; }
+body.reviewed .sec svg.mark text { opacity: 1; }
+body.reviewed .sec del.mark { color: var(--faded); }
+body.reviewed .sec .hl.mark { background-size: 100% var(--bh); }
 
 /* one pen: the script gives every stroke its own start (--at) and length (--dur), one after another */
 body.reviewed .seen .pen.mark  { animation: write var(--dur, .8s) var(--at, 0s) cubic-bezier(.35,.1,.45,1) both; }
@@ -582,10 +589,7 @@ footer button:hover { background: var(--hl); color: var(--print); }
     return at;
   };
   let freeAt = 0;                                               // when the pen is next free
-  const queue = (sec, from) => {
-    const start = Math.max(from, freeAt);
-    freeAt = start + schedule(sec, (start - from) / 1000) * 1000;
-  };
+  const queue = () => {};                                       // sections below the hero are shown finished
 
   let pending, chosen = false;
   const review = lead => {
